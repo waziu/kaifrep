@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kaif 💕 Tassu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose:     #c0395a;
+    --rose-lt:  #e8526e;
+    --petal:    #fde8ee;
+    --petal2:   #fdf0f5;
+    --gold:     #c9974a;
+    --cream:    #fffaf9;
+    --ink:      #2d1a22;
+    --muted:    #8a6070;
+    --border:   #f0aabb;
+    --purple:   #9c59d1;
+    --radius:   18px;
+  }
+
+  html, body {
+    min-height: 100vh;
+    font-family: 'Lato', sans-serif;
+    background: radial-gradient(ellipse at 20% 10%, #fde8f0 0%, #fff5f8 40%, #f3e8ff 100%);
+    overflow-x: hidden;
+  }
+
+  /* ── Floating petals background ── */
+  .bg-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .petal-float {
+    position: absolute;
+    font-size: 1.1rem;
+    opacity: 0.18;
+    animation: drift linear infinite;
+  }
+  @keyframes drift {
+    0%   { transform: translateY(0) translateX(0) rotate(0deg);   opacity: 0.18; }
+    50%  { transform: translateY(-45vh) translateX(15px) rotate(180deg); opacity: 0.12; }
+    100% { transform: translateY(-100vh) translateX(-10px) rotate(360deg); opacity: 0; }
+  }
+
+  /* ── Wrapper ── */
+  #app {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  /* ── Screens ── */
+  .screen { width: 100%; max-width: 480px; animation: fadeUp 0.65s cubic-bezier(.2,.8,.4,1); }
+  .hidden { display: none !important; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ── Card ── */
+  .card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2.8rem 2.2rem;
+    box-shadow: 0 8px 48px rgba(192,57,90,0.12), 0 2px 12px rgba(0,0,0,0.04);
+    text-align: center;
+  }
+
+  /* ── Typography ── */
+  .script  { font-family: 'Dancing Script', cursive; }
+  .serif   { font-family: 'Playfair Display', serif; }
+  .sans    { font-family: 'Lato', sans-serif; }
+
+  .tag {
+    display: inline-block;
+    background: var(--petal);
+    color: var(--rose);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+    margin-bottom: 1rem;
+  }
+
+  .big-icon { font-size: 3.8rem; display: block; margin-bottom: 0.6rem; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.13);} }
+
+  h1.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.4rem;
+    color: var(--rose);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  h2.section-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: var(--rose);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .names-badge {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .subtitle {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 1.8rem;
+  }
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.65rem;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+    font-style: italic;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 50px;
+    padding: 0.78rem 1.9rem;
+    font-size: 1rem;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.14s, box-shadow 0.14s;
+    border: none;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.96) !important; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--rose-lt), var(--rose));
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(192,57,90,0.38);
+  }
+  .btn-primary:hover { transform: scale(1.06); box-shadow: 0 6px 28px rgba(192,57,90,0.52); }
+
+  .btn-secondary {
+    background: var(--petal);
+    color: var(--rose);
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(192,57,90,0.10);
+  }
+  .btn-secondary:hover { transform: scale(1.05); background: #f9d4e0; }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid #e0c8d0;
+  }
+  .btn-ghost:hover { background: var(--petal2); }
+
+  .btn-purple {
+    background: linear-gradient(135deg, #b47ce8, var(--purple));
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(156,89,209,0.35);
+  }
+  .btn-purple:hover { transform: scale(1.06); box-shadow: 0 6px 24px rgba(156,89,209,0.5); }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #e0b96a, var(--gold));
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(201,151,74,0.38);
+  }
+  .btn-gold:hover { transform: scale(1.06); }
+
+  /* ── Button grid layouts ── */
+  .btn-col { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+  .btn-row-wrap { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; }
+  .btn-row-pair { display: flex; gap: 0.9rem; justify-content: center; align-items: center; margin-top: 1.5rem; position: relative; min-height: 52px; }
+
+  /* No button dodges */
+  #noBtn {
+    position: absolute;
+    right: 0;
+    transition: none;
+  }
+
+  /* ── Divider ── */
+  .divider { display: flex; align-items: center; gap: 0.75rem; margin: 1.4rem 0; }
+  .divider::before, .divider::after { content:''; flex:1; height:1px; background: var(--border); }
+  .divider span { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+
+  /* ── Screen 2 – Mood picker ── */
+  .mood-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .mood-card {
+    background: var(--petal2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.1rem 0.9rem;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s, border-color 0.15s;
+    text-align: center;
+  }
+  .mood-card:hover { transform: scale(1.04); background: #fce0e9; border-color: var(--rose); }
+  .mood-card .mc-icon { font-size: 1.9rem; display: block; margin-bottom: 0.35rem; }
+  .mood-card .mc-label { font-family: 'Dancing Script', cursive; font-size: 1.1rem; color: var(--rose); font-weight: 700; display: block; }
+  .mood-card .mc-sub { font-size: 0.72rem; color: var(--muted); display: block; margin-top: 2px; }
+
+  /* ── Screen 3 – Envelope ── */
+  .envelope-wrap {
+    perspective: 900px;
+    margin: 1.5rem auto 0.5rem;
+    width: 230px; height: 165px;
+    cursor: pointer;
+    position: relative;
+  }
+  .envelope {
+    width: 230px; height: 165px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(.4,0,.2,1);
+  }
+  .envelope.open { transform: rotateX(-18deg); }
+  .env-body {
+    position: absolute; inset: 0;
+    background: #fde8ee;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    overflow: hidden;
+  }
+  .env-flap {
+    position: absolute; top:0; left:0; right:0; height:0;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-top: 85px solid #f5c0cc;
+    transform-origin: top center;
+    transition: transform 0.75s cubic-bezier(.4,0,.2,1);
+    z-index: 3;
+  }
+  .envelope.open .env-flap { transform: rotateX(180deg); }
+  .env-fold-l { position:absolute; left:0; top:0; bottom:0; width:0;
+    border-top: 82px solid transparent; border-bottom: 83px solid transparent;
+    border-left: 95px solid #f5c4ce; z-index:1; }
+  .env-fold-r { position:absolute; right:0; top:0; bottom:0; width:0;
+    border-top: 82px solid transparent; border-bottom: 83px solid transparent;
+    border-right: 95px solid #f5c4ce; z-index:1; }
+  .env-fold-b { position:absolute; left:0; right:0; bottom:0; height:0;
+    border-left: 115px solid transparent; border-right: 115px solid transparent;
+    border-bottom: 95px solid #f0aabb; z-index:2; }
+  .env-heart {
+    position:absolute; left:50%; top:50%;
+    transform: translate(-50%,-50%);
+    font-size: 2.2rem; z-index:4;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  .letter-rise {
+    position: absolute; left:50%; bottom:62%;
+    transform: translateX(-50%) translateY(60px);
+    width: 188px;
+    background: #fffaf9;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    z-index: 5;
+    box-shadow: 0 4px 20px rgba(192,57,90,0.14);
+    opacity: 0;
+    transition: transform 0.8s 0.4s cubic-bezier(.2,.8,.4,1), opacity 0.6s 0.4s;
+    text-align: left;
+  }
+  .envelope.open .letter-rise { opacity:1; transform:translateX(-50%) translateY(-115px); }
+  .lr-title { font-family:'Dancing Script',cursive; font-size:1rem; color:var(--rose); font-weight:700; margin-bottom:0.3rem; }
+  .lr-body  { font-size:0.68rem; color:var(--muted); line-height:1.5; }
+
+  .tap-hint { font-size:0.78rem; color:var(--muted); margin-top:0.7rem; animation:blink 2s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+  /* ── Letter styles ── */
+  .love-letter {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 2.2rem 1.9rem;
+    text-align: left;
+    box-shadow: 0 4px 32px rgba(192,57,90,0.10);
+    position: relative;
+    overflow: hidden;
+  }
+  .love-letter::before {
+    content: '✦';
+    position: absolute; top: 1.2rem; right: 1.4rem;
+    font-size: 1.1rem; color: var(--border); opacity: 0.6;
+  }
+  .ll-header  { font-family:'Dancing Script',cursive; font-size:1.55rem; color:var(--rose); font-weight:700; margin-bottom:1.1rem; }
+  .ll-body p  { font-family:'Playfair Display',serif; font-size:0.93rem; color:var(--ink); line-height:1.9; margin-bottom:0.85rem; }
+  .ll-body p.italic { font-style:italic; color:var(--rose); }
+  .ll-sign    { font-family:'Dancing Script',cursive; font-size:1.4rem; color:var(--rose); font-weight:700; margin-top:1.4rem; }
+  .ll-hearts  { font-size:1.05rem; margin-top:0.5rem; letter-spacing:0.2em; }
+
+  /* Line dividers in letter */
+  .ll-rule    { border:none; border-top:1px dashed var(--border); margin:1rem 0; }
+
+  /* ── Memory jar screen ── */
+  .memory-jar { background:var(--petal2); border:1px solid var(--border); border-radius:14px; padding:1.2rem 1.1rem; margin-top:0.75rem; text-align:left; cursor:pointer; transition:background 0.2s; }
+  .memory-jar:hover { background:#fce0e9; }
+  .mj-q { font-family:'Dancing Script',cursive; font-size:1.1rem; color:var(--rose); font-weight:700; }
+  .mj-a { font-size:0.85rem; color:var(--muted); margin-top:0.25rem; line-height:1.55; display:none; }
+  .memory-jar.open .mj-a { display:block; animation:fadeUp 0.4s ease; }
+
+  /* ── Promises screen ── */
+  .promise-item {
+    display:flex; align-items:flex-start; gap:0.85rem;
+    padding:0.9rem 0; border-bottom:1px solid var(--border);
+    text-align:left;
+  }
+  .promise-item:last-child { border-bottom:none; }
+  .pi-num { font-family:'Dancing Script',cursive; font-size:1.6rem; color:var(--rose); line-height:1; min-width:28px; }
+  .pi-text h4 { font-family:'Playfair Display',serif; font-size:0.95rem; color:var(--ink); font-weight:600; margin-bottom:2px; }
+  .pi-text p  { font-size:0.82rem; color:var(--muted); line-height:1.55; }
+
+  /* ── Reasons screen ── */
+  .reasons-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.65rem; margin-top:1rem; text-align:left; }
+  .reason-chip {
+    background:var(--petal);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:0.8rem 0.9rem;
+    font-size:0.82rem;
+    color:var(--ink);
+    line-height:1.5;
+    animation: fadeUp 0.5s ease both;
+  }
+  .reason-chip .rc-icon { font-size:1.2rem; display:block; margin-bottom:0.25rem; }
+
+  /* ── Final celebration ── */
+  .celebration {
+    background: linear-gradient(135deg, #fde8ee 0%, #f3e8ff 100%);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2.4rem 2rem;
+    text-align: center;
+    box-shadow: 0 8px 48px rgba(192,57,90,0.15);
+  }
+  .cel-icon { font-size:4rem; display:block; margin-bottom:0.75rem; animation:bounce 1.2s ease-in-out infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+  .cel-title { font-family:'Dancing Script',cursive; font-size:2.6rem; color:var(--rose); font-weight:700; margin-bottom:0.5rem; }
+  .cel-sub   { font-size:1rem; color:var(--muted); line-height:1.7; margin-bottom:1.6rem; font-family:'Playfair Display',serif; font-style:italic; }
+
+  /* ── Music pill ── */
+  .music-pill {
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--petal);
+    border:1px solid var(--border);
+    border-radius:50px;
+    padding:0.5rem 1.1rem;
+    font-size:0.8rem;
+    color:var(--rose);
+    margin-bottom:1.5rem;
+    animation:pulse 2.5s ease-in-out infinite;
+  }
+
+  /* ── Confetti ── */
+  .confetti-piece {
+    position:fixed; width:9px; height:9px;
+    border-radius:2px; opacity:0;
+    pointer-events:none; z-index:9999;
+    animation:confettiFall 2.8s ease-in forwards;
+  }
+  @keyframes confettiFall {
+    0%   { opacity:1; transform:translateY(0) rotate(0deg) scale(1); }
+    100% { opacity:0; transform:translateY(500px) rotate(900deg) scale(0.4); }
+  }
+
+  /* ── Progress dots ── */
+  .progress { display:flex; justify-content:center; gap:8px; margin-bottom:1.5rem; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--border); transition:background 0.3s; }
+  .dot.active { background:var(--rose); }
+
+  /* Responsive */
+  @media(max-width:480px){
+    .card { padding:2rem 1.4rem; }
+    h1.title { font-size:2rem; }
+    .mood-grid { grid-template-columns:1fr 1fr; }
+    .reasons-grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-layer" id="bgLayer"></div>
+
+<div id="app">
+
+  <!-- ════════════════════════════════════════
+       SCREEN 1 — Welcome / Question
+  ════════════════════════════════════════ -->
+  <div class="screen" id="s1">
+    <div class="card">
+      <div class="progress">
+        <div class="dot active" id="d1"></div>
+        <div class="dot" id="d2"></div>
+        <div class="dot" id="d3"></div>
+        <div class="dot" id="d4"></div>
+        <div class="dot" id="d5"></div>
+        <div class="dot" id="d6"></div>
+      </div>
+      <div class="tag">✦ A gift from Kaif ✦</div>
+      <span class="big-icon">💕</span>
+      <h1 class="title">Hey Tassu!</h1>
+      <div class="names-badge">— Kaif &amp; Tassu —</div>
+      <p class="subtitle">
+        I made something just for you, because you deserve every beautiful thing in this world.
+        Before we begin, I have one very important question…
+      </p>
+      <div class="question-text">"Do you love me?"</div>
+
+      <div class="btn-row-pair">
+        <button class="btn btn-primary" onclick="handleYes()">Yes, always 💗</button>
+        <button class="btn btn-ghost" id="noBtn"
+          onmouseover="dodgeNo()" ontouchstart="dodgeNo()">No</button>
+      </div>
+
+      <div class="divider" style="margin-top:1.8rem"><span>or choose honestly</span></div>
+      <div class="btn-row-wrap" style="margin-top:0;">
+        <button class="btn btn-secondary" onclick="handleYes()">Obviously yes 🌸</button>
+        <button class="btn btn-secondary" onclick="handleYes()">More than words 💫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SCREEN 2 — Mood / Choose your vibe
+  ════════════════════════════════════════ -->
+  <div class="screen hidden" id="s2">
+    <div class="card">
+      <div class="progress">
+        <div class="dot active"></div><div class="dot active"></div>
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <div class="tag">Step 2 of 6</div>
+      <span class="big-icon">🌸</span>
+      <h2 class="section-title">Of course you do!</h2>
+      <p class="subtitle">
+        I knew it 🥹 Now, what are you in the mood for today, my love?
+        Choose one and I'll take you there…
+      </p>
+      <div class="mood-grid">
+        <div class="mood-card" onclick="goLetter()">
+          <span class="mc-icon">💌</span>
+          <span class="mc-label">Love Letter</span>
+          <span class="mc-sub">Read what's in my heart</span>
+        </div>
+        <div class="mood-card" onclick="goPromises()">
+          <span class="mc-icon">🤝</span>
+          <span class="mc-label">My Promises</span>
+          <span class="mc-sub">Things I'll always do for you</span>
+        </div>
+        <div class="mood-card" onclick="goReasons()">
+          <span class="mc-icon">✨</span>
+          <span class="mc-label">Why I love you</span>
+          <span class="mc-sub">50 reasons & counting</span>
+        </div>
+        <div class="mood-card" onclick="goMemories()">
+          <span class="mc-icon">🫙</span>
+          <span class="mc-label">Memory Jar</span>
+          <span class="mc-sub">Our favourite moments</span>
+        </div>
+      </div>
+      <div class="btn-row-wrap">
+        <button class="btn btn-gold" onclick="goAll()">Surprise me 🎀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SCREEN 3 — Envelope → Love Letter
+  ════════════════════════════════════════ -->
+  <div class="screen hidden" id="s3">
+    <div class="card">
+      <div class="progress">
+        <div class="dot active"></div><div class="dot active"></div>
+        <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <div class="tag">A letter sealed with love</div>
+      <h2 class="section-title">Your envelope is waiting 💌</h2>
+      <p class="subtitle">I wrote every word from the deepest corner of my heart.<br>Tap the envelope to open it, Tassu 🌷</p>
+
+      <div class="envelope-wrap" onclick="openEnvelope()">
+        <div class="envelope" id="envelope">
+          <div class="env-body">
+            <div class="env-fold-l"></div>
+            <div class="env-fold-r"></div>
+            <div class="env-fold-b"></div>
+            <div class="env-heart">💝</div>
+          </div>
+          <div class="env-flap"></div>
+          <div class="letter-rise">
+            <div class="lr-title">My dearest Tassu,</div>
+            <div class="lr-body">Every moment with you feels like a dream I never want to wake from…</div>
+          </div>
+        </div>
+      </div>
+      <div class="tap-hint" id="tapHint">✨ tap to open ✨</div>
+
+      <div class="btn-row-wrap" style="margin-top:1.2rem;">
+        <button class="btn btn-ghost" onclick="show('s2','s3')">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SCREEN 4 — Full Love Letter
+  ════════════════════════════════════════ -->
+  <div class="screen hidden" id="s4">
+    <div class="card">
+      <div class="progress">
+        <div class="dot active"></div><div class="dot active"></div>
+        <div class="dot active"></div><div class="dot active"></div>
+        <div class="dot"></div><div class="dot"></div>
+      </div>
+      <div class="love-letter">
+        <div class="ll-header">My dearest Tassu,</div>
+        <div class="ll-body">
+          <p>My life dear tassu You have been so lucky for me; ever since you came into my life, everything has changed, and everything feels wonderful. Whenever you go away—even for a short while—nothing feels right to me.</p>
+          <p class="italic">"You are not an accident in my story. You are the story."</p>
+          <p>Every morning I wake up and the very first thought that visits me is you. Your name is written somewhere in all of my thoughts, even the ones I haven't had yet. That's how deep you've gone, Tassu — all the way to the places I didn't even know existed inside me.</p>
+          <hr class="ll-rule"/>
+          <p>Meri jaan tassu Why are you so lovely? Every time I see you, I fall even more in love with you. <em>you</em>.</p>
+          <p>You make my ordinary days feel extraordinary. You make silence feel like a conversation and you make every room feel like home. With you, I'm not just living — I'm truly alive.</p>
+          <hr class="ll-rule"/>
+          <p>My wifey I want to spend my entire life with you and live every moment of it with you.</p>
+          <p>I choose you. In every version of this life, in every universe that might exist — I'd find you and choose you again. A hundred times over, without hesitation.</p>
+          <p class="italic">"You are my favourite hello and my hardest goodbye. You are only mine"</p>
+          <p>Thank you for being mine, Tassu. Thank you for every laugh, every late-night conversation, every soft glance that said a thousand things without a single word. You are the most beautiful thing that has ever happened to me.</p>
+        </div>
+        <div class="ll-sign">Forever yours, Kaif 💕</div>
+        <div class="ll-hearts">🌹 💗 🌹</div>
+      </div>
+      <div class="btn-row-wrap" style="margin-top:1.2rem;">
+        <button class="btn btn-primary" onclick="goCelebration()">Continue 🎀</button>
+        <button class="btn btn-ghost" onclick="show('s2','s4')">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SCREEN 5 — Promises
+  ════════════════════════════════════════ -->
+  <div class="screen hidden" id="s5">
+    <div class="card">
+      <div class="progress">
+        <div class="dot active"></div><div class="dot active"></div>
+        <div class="dot active"></div><div class="dot active"></div>
+        <div class="dot"></div><div class="dot"></div>
+      </div>
+      <div class="tag">Kaif's promises to Tassu</div>
+      <span class="big-icon">🤝</span>
+      <h2 class="section-title">I promise you this…</h2>
+      <p class="subtitle">Not just words — these are the things I carry in my heart every single day.</p>
+
+      <div style="margin-top:0.5rem;">
+        <div class="promise-item">
+          <div class="pi-num">1</div>
+          <div class="pi-text">
+            <h4>I'll always show up for you</h4>
+            <p>On your best days and your worst days. When you're glowing and when you're falling apart. I'll be there — always, without question.</p>
+          </div>
+        </div>
+        <div class="promise-item">
+          <div class="pi-num">2</div>
+          <div class="pi-text">
+            <h4>I'll make you laugh every day</h4>
+            <p>Even on the days you don't feel like smiling, I'll find the one thing that brings that beautiful smile out of you. It's my favourite mission.</p>
+          </div>
+        </div>
+        <div class="promise-item">
+          <div class="pi-num">3</div>
+          <div class="pi-text">
+            <h4>I'll never stop choosing you</h4>
+            <p>Love is a choice made every morning. And every morning, without hesitation, I choose you — the whole messy, beautiful, wonderful you.</p>
+          </div>
+        </div>
+        <div class="promise-item">
+          <div class="pi-num">4</div>
+          <div class="pi-text">
+            <h4>I'll be your safe place</h4>
+            <p>Whatever you're carrying — fears, doubts, dreams too big to say out loud — you can lay them all down with me. I'm yours to lean on.</p>
+          </div>
+        </div>
+        <div class="promise-item">
+          <div class="pi-num">5</div>
+          <div class="pi-text">
+            <h4>I'll grow with you</h4>
+            <p>Not just beside you but together — learning, changing, becoming. Two people building something rare and real, one day at a time.</p>
+          </div>
+        </div>
+        <div class="promise-item">
+          <div class="pi-num">6</div>
+          <div class="pi-text">
+            <h4>I'll love you fiercely &amp; gently</h4>
+            <p>The kind of love that is both a hurricane and a calm sea. Fierce enough to protect you, gentle enough to never hurt you.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row-wrap" style="margin-top:1.4rem;">
+        <button class="btn btn-primary" onclick="goCelebration()">Seal with love 💗</button>
+        <button class="btn btn-ghost" onclick="show('s2','s5')">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SCREEN 6 — Why I Love You
+  ════════════════════════════════════════ -->
+  <div class="screen hidden" id="s6">
+    <div class="card">
+      <div class="progress">
+        <div class="dot active"></div><div class="dot active"></div>
+        <div class="dot active"></div><div class="dot active"></div>
+        <div class="dot"></div><div class="dot"></div>
+      </div>
+      <div class="tag">Reasons Kaif loves Tassu</div>
+      <span class="big-icon">✨</span>
+      <h2 class="section-title">Why I love you…</h2>
+      <p class="subtitle">Just a few of the infinite reasons. I'd need a whole library for the rest.</p>
+      <div class="reasons-grid" id="reasonsGrid"></div>
+      <div class="btn-row-wrap" style="margin-top:1.2rem;">
+        <button class="btn btn-purple" onclick="shuffleReasons()">Shuffle 🎲</button>
+        <button class="btn btn-primary" onclick="goCelebration()">Continue 💕</button>
+        <button class="btn btn-ghost" onclick="show('s2','s6')">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SCREEN 7 — Memory Jar
+  ════════════════════════════════════════ -->
+  <div class="screen hidden" id="s7">
+    <div class="card">
+      <div class="progress">
+        <div class="dot active"></div><div class="dot active"></div>
+        <div class="dot active"></div><div class="dot active"></div>
+        <div class="dot"></div><div class="dot"></div>
+      </div>
+      <div class="tag">Our little memory jar 🫙</div>
+      <span class="big-icon">🫙</span>
+      <h2 class="section-title">Our favourite moments</h2>
+      <p class="subtitle">Tap any memory to open it and relive a moment that lives in my heart forever.</p>
+      <div id="memoryContainer"></div>
+      <div class="btn-row-wrap" style="margin-top:1.2rem;">
+        <button class="btn btn-primary" onclick="goCelebration()">Continue 💗</button>
+        <button class="btn btn-ghost" onclick="show('s2','s7')">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SCREEN 8 — Celebration / Finale
+  ════════════════════════════════════════ -->
+  <div class="screen hidden" id="s8">
+    <div class="celebration">
+      <div class="progress">
+        <div class="dot active"></div><div class="dot active"></div>
+        <div class="dot active"></div><div class="dot active"></div>
+        <div class="dot active"></div><div class="dot active"></div>
+      </div>
+      <span class="cel-icon">🎉</span>
+      <div class="cel-title">You are my everything!</div>
+      <div class="music-pill">🎵 Playing: A thousand years — just for you</div>
+      <p class="cel-sub">
+        Tassu, this little app is just a tiny reflection of the enormous love I carry for you in my heart every single day. No screen, no words, no gift could ever fully capture it — but I hope this made you smile. 🌸
+      </p>
+
+      <div class="love-letter" style="text-align:center; margin-bottom:1.5rem; padding:1.5rem;">
+        <div style="font-family:'Dancing Script',cursive; font-size:1.3rem; color:var(--rose); margin-bottom:0.75rem; font-weight:700;">A note for Tassu from Kaif 💌</div>
+        <p style="font-family:'Playfair Display',serif; font-size:0.9rem; color:var(--ink); line-height:1.9; font-style:italic;">
+          "Meri Wifey I Love You So Much forever and ever Jaan you are my everything My Life ,My Humsafar,Meri Mehram Meri Tasmiya Jaan You are so cute "
+        </p>
+        <div style="font-family:'Dancing Script',cursive; font-size:1.2rem; color:var(--rose); margin-top:0.75rem;">— Kaif 🌹</div>
+      </div>
+
+      <div class="btn-col" style="margin-top:0;">
+        <button class="btn btn-primary" style="width:100%;" onclick="goCelebration(); spawnConfetti(80);">Celebrate with confetti 🎊</button>
+        <button class="btn btn-purple" style="width:100%;" onclick="goAll()">Read everything again 💌</button>
+        <button class="btn btn-secondary" style="width:100%;" onclick="restart()">Start over 🔄</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ── Background petals ── */
+(function(){
+  var b = document.getElementById('bgLayer');
+  var items = ['🌸','💕','✨','🌷','💗','🍀','💫','🌹'];
+  for(var i=0;i<18;i++){
+    var e = document.createElement('div');
+    e.className='petal-float';
+    e.textContent=items[i%items.length];
+    e.style.left=(Math.random()*95)+'%';
+    e.style.bottom='-40px';
+    e.style.animationDuration=(7+Math.random()*10)+'s';
+    e.style.animationDelay=(Math.random()*10)+'s';
+    e.style.fontSize=(0.75+Math.random()*0.9)+'rem';
+    b.appendChild(e);
+  }
+})();
+
+/* ── No button dodge ── */
+var noMoves=0;
+var noX=0, noY=0;
+function dodgeNo(){
+  var btn=document.getElementById('noBtn');
+  noMoves++;
+  var dir=noMoves%2===0?1:-1;
+  noX+=dir*(50+Math.random()*120);
+  noX=Math.max(-160,Math.min(160,noX));
+  noY=(Math.random()-0.5)*30;
+  btn.style.transition='transform 0.18s cubic-bezier(.4,0,.2,1)';
+  btn.style.transform='translate('+noX+'px,'+noY+'px)';
+  if(noMoves>5){btn.style.opacity='0.3';}
+  if(noMoves>8){btn.style.opacity='0';btn.style.pointerEvents='none';}
+}
+
+/* ── Navigation helpers ── */
+function show(incoming, outgoing){
+  if(outgoing) document.getElementById(outgoing).classList.add('hidden');
+  var el=document.getElementById(incoming);
+  el.classList.remove('hidden');
+  el.style.animation='none';
+  void el.offsetWidth;
+  el.style.animation='';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function handleYes() {
+
+    const music = document.getElementById("bgMusic");
+
+    music.play()
+        .then(() => console.log("Music started"))
+        .catch(err => console.log(err));
+
+    spawnConfetti(40);
+
+    setTimeout(function () {
+        show('s2','s1');
+    },350);
+}
+
+function goLetter(){ show('s3','s2'); }
+function goPromises(){ show('s5','s2'); }
+function goReasons(){ buildReasons(); show('s6','s2'); }
+function goMemories(){ buildMemories(); show('s7','s2'); }
+function goAll(){
+  spawnConfetti(30);
+  show('s3','s2');
+}
+
+var envelopeOpened=false;
+function openEnvelope(){
+  var env=document.getElementById('envelope');
+  if(!envelopeOpened){
+    env.classList.add('open');
+    document.getElementById('tapHint').textContent='✨ tap again to read the letter ✨';
+    envelopeOpened=true;
+  } else {
+    spawnConfetti(35);
+    setTimeout(function(){ show('s4','s3'); },300);
+  }
+}
+
+function goCelebration(){
+  spawnConfetti(60);
+  setTimeout(function(){ show('s8', getCurrentScreen()); },200);
+}
+
+function getCurrentScreen(){
+  var ids=['s1','s2','s3','s4','s5','s6','s7','s8'];
+  for(var i=0;i<ids.length;i++){
+    if(!document.getElementById(ids[i]).classList.contains('hidden')) return ids[i];
+  }
+  return 's2';
+}
+
+function restart(){
+  envelopeOpened=false;
+  document.getElementById('envelope').classList.remove('open');
+  document.getElementById('tapHint').textContent='✨ tap to open ✨';
+  noMoves=0; noX=0; noY=0;
+  var noBtn=document.getElementById('noBtn');
+  noBtn.style.transform=''; noBtn.style.opacity='1'; noBtn.style.pointerEvents='auto';
+  var ids=['s2','s3','s4','s5','s6','s7','s8'];
+  ids.forEach(function(id){ document.getElementById(id).classList.add('hidden'); });
+  show('s1');
+}
+
+/* ── Reasons ── */
+var allReasons=[
+  {icon:'😂',text:'Your laugh is the most infectious sound in the world'},
+  {icon:'👀',text:'The way your eyes light up when you talk about things you love'},
+  {icon:'🤗',text:'How warm your hugs feel — like coming home'},
+  {icon:'🧠',text:'You are so incredibly smart and thoughtful'},
+  {icon:'🌻',text:'Your kindness to everyone around you'},
+  {icon:'🎨',text:'The creative, imaginative way you see the world'},
+  {icon:'💪',text:'Your strength — even when you don\'t feel strong'},
+  {icon:'🍕',text:'The way you enjoy the little things in life'},
+  {icon:'🌙',text:'Our late-night conversations that go on forever'},
+  {icon:'🎵',text:'How you have a song for every single mood'},
+  {icon:'🥺',text:'The soft, genuine way you care for people'},
+  {icon:'🌊',text:'Your calm that washes over me when I\'m anxious'},
+  {icon:'📚',text:'You make me want to be a better person every day'},
+  {icon:'🌈',text:'You find colour in the dullest of days'},
+  {icon:'🤣',text:'You laugh at my jokes even when they\'re terrible'},
+  {icon:'🫶',text:'How you love with your whole heart, not just a piece of it'},
+];
+var shownReasons=[];
+function buildReasons(){
+  var shuffled=allReasons.slice().sort(function(){return Math.random()-0.5;});
+  shownReasons=shuffled.slice(0,8);
+  renderReasons();
+}
+function shuffleReasons(){
+  var shuffled=allReasons.slice().sort(function(){return Math.random()-0.5;});
+  shownReasons=shuffled.slice(0,8);
+  renderReasons();
+}
+function renderReasons(){
+  var g=document.getElementById('reasonsGrid');
+  g.innerHTML='';
+  shownReasons.forEach(function(r,i){
+    var d=document.createElement('div');
+    d.className='reason-chip';
+    d.style.animationDelay=(i*0.07)+'s';
+    d.innerHTML='<span class="rc-icon">'+r.icon+'</span>'+r.text;
+    g.appendChild(d);
+  });
+}
+
+/* ── Memories ── */
+var memories=[
+  {q:'🌸 The first time you smiled at me…',a:'I didn\'t know then that that one smile would rewrite everything. But it did. It was the beginning of my favourite story.'},
+  {q:'🌙 Those late nights we talked till 3am…',a:'Time stopped existing. There was only you, your voice, your words. I never wanted those nights to end.'},
+  {q:'😂 The time we laughed until we cried…',a:'I don\'t even remember what was funny anymore. But I remember how your laughter sounded and how alive it made me feel.'},
+  {q:'🤝 The first time you held my hand…',a:'Something clicked into place that had been slightly off my whole life. Like finding a key to a door I didn\'t know was locked.'},
+  {q:'🌟 When you told me something you\'d never told anyone…',a:'That trust you placed in me — I carry it gently, always. It was the moment I knew this was real.'},
+  {q:'🎂 Our special days together…',a:'Every moment with you is a celebration. But the ones we\'ve chosen to mark together — those are tucked away in the warmest corner of my heart.'},
+];
+function buildMemories(){
+  var c=document.getElementById('memoryContainer');
+  c.innerHTML='';
+  memories.forEach(function(m,i){
+    var d=document.createElement('div');
+    d.className='memory-jar';
+    d.innerHTML='<div class="mj-q">'+m.q+'</div><div class="mj-a">'+m.a+'</div>';
+    d.addEventListener('click',function(){
+      d.classList.toggle('open');
+    });
+    c.appendChild(d);
+  });
+}
+
+/* ── Confetti ── */
+function spawnConfetti(count){
+  var colors=['#e8526e','#f9a8b8','#c084fc','#fcd5e0','#f7c59f','#fbbf24','#a78bfa','#f472b6','#34d399'];
+  for(var i=0;i<(count||40);i++){
+    (function(delay){
+      setTimeout(function(){
+        var c=document.createElement('div');
+        c.className='confetti-piece';
+        c.style.background=colors[Math.floor(Math.random()*colors.length)];
+        c.style.left=(10+Math.random()*80)+'%';
+        c.style.top=(5+Math.random()*30)+'%';
+        c.style.borderRadius=Math.random()>0.5?'50%':'2px';
+        c.style.animationDuration=(1.8+Math.random()*1.2)+'s';
+        c.style.animationDelay='0s';
+        document.body.appendChild(c);
+        setTimeout(function(){c.remove();},3500);
+      },delay);
+    })(i*60);
+  }
+}
+</script>
+<audio id="bgMusic" loop>
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+</body>
+</html>
